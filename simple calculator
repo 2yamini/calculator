@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+        table {
+            margin: auto;
+            font-size: 35px;
+            height: 300px;
+            width: 300px;
+            text-align: center;
+        }
+        #result {
+      width: 245px;
+      height: 50px;
+      font-size: 25px;
+      text-align: right;
+      margin: 10px auto;
+      display: block;
+    }
+    </style>
+</head>
+
+<body>
+    <h2 style="text-align:center;">Calculator</h2>
+    <table border="1px">
+        <thead>
+        <tbody>
+            <tr>
+                <td onclick="press('1')">1</td>
+                <td onclick="press('2')">2</td>
+                <td onclick="press('3')">3</td>
+                <td onclick="press('4')">4</td>
+            </tr>
+            <tr>
+                <td onclick="press('5')">5</td>
+                <td onclick="press('6')">6</td>
+                <td onclick="press('7')">7</td>
+                <td onclick="press('8')">8</td>
+            </tr>
+            <tr>
+                <td onclick="press('9')">9</td>
+                <td onclick="press('0')">0</td>
+                <td onclick="press('+')">+</td>
+                <td onclick="press('-')">-</td>
+            </tr>
+            <tr>
+                <td onclick="press('*')">*</td>
+                <td onclick="press('%')">%</td>
+                <td onclick="press('/')">/</td>
+                <td onclick="calculate()">=</td>
+            </tr>
+            <tr>
+                <td colspan="2" onclick="removeText()">C</td>
+                <td colspan="2" onclick="removepreviousText()">CA</td>
+            <tr>
+        </tbody>
+        </thead>
+    </table>
+    <input type="text" id="result" readonly>
+
+<script>
+function press(num) {
+  document.getElementById("result").value += num;
+}
+function calculate() {
+  let box = document.getElementById("result");  
+  box.value = eval(box.value); 
+}
+function removeText(){
+    document.getElementById("result").value="";
+}
+function removepreviousText() {
+  let res = document.getElementById("result");
+  res.value = res.value.slice(0, -1);
+}
+
+</script>
+</body>
+
+</html>
